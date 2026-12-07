@@ -266,7 +266,11 @@ export default function ProjectDetails() {
                   href={project?.github}
                   target="_blank"
                   className="group relative inline-flex items-center space-x-2 px-6 py-3 bg-purple-600/10 hover:bg-purple-600/20 rounded-xl text-purple-300 border border-purple-500/20 hover:border-purple-500/40 transition-all duration-300 backdrop-blur-xl"
-                  onClick={(e) => !handleGithubClick(project?.github) && e.preventDefault()}
+                  onClick={(e) => {
+                    if (!project?.github || !handleGithubClick(project.github)) {
+                      e.preventDefault();
+                    }
+                  }}
                 >
                   <Github className="relative w-4 h-4 group-hover:rotate-12 transition-transform" />
                   <span className="relative font-medium">Github</span>
@@ -282,7 +286,7 @@ export default function ProjectDetails() {
                   </ThemedGradient>
                 </h3>
 
-               {(project?.techStack?.length ?? 0) > 0 ? (
+                {(project?.techStack?.length ?? 0) > 0 ? (
                   <div className="flex flex-wrap gap-3">
                     {project?.techStack?.map((tech: string, i: number) => (
                       <TechBadge key={i} tech={tech} />
