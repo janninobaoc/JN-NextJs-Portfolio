@@ -13,8 +13,8 @@ interface CardProjectProps {
   description: string;
   link?: string;
   github?: string;
-  TeckStack?: Array<string>;
-  Features: Array<string>;
+  techStack?: Array<string>;
+  features: Array<string>;
   id?: string | number;
 }
 

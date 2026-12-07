@@ -9,6 +9,7 @@ import {
 import Swal from "sweetalert2";
 import ThemedGradient from "./ThemedGradient";
 import { useTheme } from 'next-themes';
+import { projects } from "@/lib/data";
 
 const TECH_ICONS: any = {
   HTML: "/svg/html.svg",
@@ -98,8 +99,8 @@ const FeatureItem = ({ feature }: { feature: string }) => {
 
 // ---------------------- STATS ----------------------
 const ProjectStats = ({ project }: { project: any }) => {
-  const techStackCount = project?.TechStack?.length || 0;
-  const featuresCount = project?.Features?.length || 0;
+  const techStackCount = project?.techStack?.length || 0;
+  const featuresCount = project?.features?.length || 0;
 
   return (
     <div className="grid grid-cols-2 gap-3 md:gap-4 p-3 md:p-4 bg-[#0a0a1a] rounded-xl overflow-hidden relative">
@@ -154,30 +155,16 @@ const handleGithubClick = (githubLink: string) => {
 export default function ProjectDetails() {
   const params = useParams();
   const router = useRouter();
-  const id = params?.id as string;
+  const id = params?.id;
+  const project = id
+    ? projects.find((item) => String(item.id) === String(id))
+    : undefined;
 
-  const [project, setProject] = useState<any>(null);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
 
-  useEffect(() => {
-    if (!id) return;
-
-    const storedProjects = JSON.parse(localStorage.getItem("projects") || "[]");
-    const selectedProject = storedProjects.find((p: any) => String(p.id) === id);
-
-    if (selectedProject) {
-      setProject({
-        ...selectedProject,
-        Features: selectedProject.Features || [],
-        TechStack: selectedProject.TechStack || [],
-        Github: selectedProject.Github || "https://github.com/janninobaoc",
-      });
-    }
-  }, [id]);
-
-  if (!project) {
+  if (!projects || projects.length === 0) {
     return (
       <div className="min-h-screen bg-[#030014] flex items-center justify-center">
         <div className="text-center space-y-6 animate-fadeIn">
@@ -244,7 +231,7 @@ export default function ProjectDetails() {
               />
               <span className="text-white/90 truncate">
                 <ThemedGradient>
-                  {project.title}
+                  {project?.title}
                 </ThemedGradient>
               </span>
             </div>
@@ -257,12 +244,12 @@ export default function ProjectDetails() {
             <div className="space-y-6 md:space-y-10 animate-slideInLeft">
 
               <h1 className="text-3xl md:text-6xl font-bold bg-gradient-to-r from-blue-300 via-purple-300 to-pink-400 bg-clip-text text-transparent leading-tight">
-                {project.title}
+                {project?.title}
               </h1>
 
               <p className="text-base md:text-lg text-gray-300/90 leading-relaxed">
                 <ThemedGradient>
-                  {project.description}
+                  {project?.description}
                 </ThemedGradient>
               </p>
 
@@ -270,16 +257,16 @@ export default function ProjectDetails() {
 
               {/* Buttons */}
               <div className="flex flex-wrap gap-3 md:gap-4">
-                <a href={project.link} target="_blank" className="group relative inline-flex items-center space-x-2 px-6 py-3 bg-blue-600/10 hover:bg-blue-600/20 rounded-xl text-blue-300 border border-blue-500/20 hover:border-blue-500/40 transition-all duration-300 backdrop-blur-xl">
+                <a href={project?.link} target="_blank" className="group relative inline-flex items-center space-x-2 px-6 py-3 bg-blue-600/10 hover:bg-blue-600/20 rounded-xl text-blue-300 border border-blue-500/20 hover:border-blue-500/40 transition-all duration-300 backdrop-blur-xl">
                   <ExternalLink className="relative w-4 h-4 group-hover:rotate-12 transition-transform" />
                   <span className="relative font-medium">Live Demo</span>
                 </a>
 
                 <a
-                  href={project.github}
+                  href={project?.github}
                   target="_blank"
                   className="group relative inline-flex items-center space-x-2 px-6 py-3 bg-purple-600/10 hover:bg-purple-600/20 rounded-xl text-purple-300 border border-purple-500/20 hover:border-purple-500/40 transition-all duration-300 backdrop-blur-xl"
-                  onClick={(e) => !handleGithubClick(project.github) && e.preventDefault()}
+                  onClick={(e) => !handleGithubClick(project?.github) && e.preventDefault()}
                 >
                   <Github className="relative w-4 h-4 group-hover:rotate-12 transition-transform" />
                   <span className="relative font-medium">Github</span>
@@ -295,9 +282,9 @@ export default function ProjectDetails() {
                   </ThemedGradient>
                 </h3>
 
-                {project.TechStack.length > 0 ? (
+               {(project?.techStack?.length ?? 0) > 0 ? (
                   <div className="flex flex-wrap gap-3">
-                    {project.TechStack.map((tech: string, i: number) => (
+                    {project?.techStack?.map((tech: string, i: number) => (
                       <TechBadge key={i} tech={tech} />
                     ))}
                   </div>
@@ -315,8 +302,8 @@ export default function ProjectDetails() {
             <div className="space-y-6 md:space-y-10 animate-slideInRight">
               <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl group">
                 <img
-                  src={project.img}
-                  alt={project.title}
+                  src={project?.img}
+                  alt={project?.title}
                   className="w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   onLoad={() => setIsImageLoaded(true)}
                 />
@@ -336,9 +323,9 @@ export default function ProjectDetails() {
                   </ThemedGradient>
                 </h3>
 
-                {project.Features.length > 0 ? (
+                {(project?.features?.length ?? 0) > 0 ? (
                   <ul className="space-y-2">
-                    {project.Features.map((f: string, i: number) => (
+                    {project?.features?.map((f: string, i: number) => (
                       <FeatureItem key={i} feature={f} />
                     ))}
                   </ul>

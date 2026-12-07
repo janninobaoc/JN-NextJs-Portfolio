@@ -108,7 +108,7 @@ const SocialLinks = () => {
   return (
     <div
       className={`
-    w-full rounded-2xl p-6 py-8 backdrop-blur-xl
+    w-full rounded-2xl p-3 py-8 backdrop-blur-xl
     ${isDark
           ? "bg-gradient-to-br from-white/10 to-white/5"
           : "bg-white border-gray-300 text-gray-900 placeholder-gray-400"}

@@ -7,6 +7,7 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import ThemedGradient from "./ThemedGradient";
 import { useTheme } from "next-themes";
+import { projects, certificates } from "@/lib/data";
 
 interface StatCardProps {
   icon: LucideIcon;        // Type for Lucide icons
@@ -115,7 +116,7 @@ const ProfileImage = memo(() => {
             />
 
             <img
-              src="/img/profile6.png"
+              src="/img/profiles/profile6.png"
               alt="Profile"
               className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:rotate-2"
               loading="lazy"
@@ -229,23 +230,19 @@ const StatCard = memo(
 
 
 const AboutPage = () => {
-  const { totalProjects, totalCertificates, YearExperience } = useMemo(() => {
-    const storedProjects = JSON.parse(localStorage.getItem("projects") || "[]");
-    const storedCertificates = JSON.parse(localStorage.getItem("certificates") || "[]");
-    const startDate = new Date(2024, 1, 12);
-    const today = new Date();
-    const totalMonths  = 
-      (today.getFullYear() - startDate.getFullYear()) * 12 +
-      (today.getMonth() - startDate.getMonth()) -
-      (today.getDate() < startDate.getDate() ? 1 : 0);
-    const experience = (Math.max(0, totalMonths) / 12).toFixed(1);
+  const totalProjects = projects.length;
+  const totalCertificates = certificates.length;
 
-    return {
-      totalProjects: storedProjects.length,
-      totalCertificates: storedCertificates.length,
-      YearExperience: experience
-    };
-  }, []);
+  const startDate = new Date(2024, 1, 12);
+  const today = new Date();
+
+  const totalMonths =
+    (today.getFullYear() - startDate.getFullYear()) * 12 +
+    (today.getMonth() - startDate.getMonth()) -
+    (today.getDate() < startDate.getDate() ? 1 : 0);
+
+  const YearExperience = (Math.max(0, totalMonths) / 12).toFixed(1);
+  
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
 
@@ -275,9 +272,9 @@ const AboutPage = () => {
             </h2>
             <p className="text-base sm:text-xl lg:text-lg text-gray-400 leading-relaxed text-justify pb-4 sm:pb-0">
               <ThemedGradient>
-                Software Engineer with almost 3 years of experience in full-stack and frontend web development, 
-                specializing in building and maintaining reliable, responsive, and user-friendly web applications. 
-                Passionate about solving technical challenges, 
+                Software Developer with almost 3 years of experience in full-stack and frontend web development,
+                specializing in building and maintaining reliable, responsive, and user-friendly web applications.
+                Passionate about solving technical challenges,
                 continuously improving my skills, and currently exploring AI technologies and automation to enhance my development workflow.
               </ThemedGradient>
             </p>

@@ -35,9 +35,9 @@ const StatusBadge = memo(() => {
 });
 
 const MAIN_TITLES = [
-    ["Software", "Engineer"],
+    ["Software", "Developer"],
     ["Full Stack", "Developer"],
-    ["Web", "Developer"],
+    ["PHP/Laravel", "Developer"],
 ];
 
 const MainTitle = memo(() => {
@@ -218,7 +218,7 @@ const SocialLink = memo(
 const TYPING_SPEED = 100;
 const ERASING_SPEED = 50;
 const PAUSE_DURATION = 2000;
-const WORDS = ["CCT Graduate Major in Web Development", "Tech Enthusiast", "UI/UX Designer", "Lifelong Learner"];
+const WORDS = ["CCT Graduate Major in Soft Dev", "Tech Enthusiast", "Lifelong Learner"];
 const TECH_STACK = ["HTML", "CSS", "Javascript", "React", "Tailwind", "NextJS", "Laravel", "MySQL", "VueJS", "Java", "Selenium", "WordPress", "Git", "Github", "Railway", "Supabase", "Vercel"];
 const SOCIAL_LINKS = [
     { icon: Github, link: "https://github.com/janninobaoc" },
@@ -303,11 +303,11 @@ const Home = () => {
                 className={`relative z-10 transition-all duration-1000 ${isLoaded ? "opacity-100" : "opacity-0"
                     }`}
             >
-                <div className="container mx-auto min-h-screen mt-[20px] sm:mt-[180px] md:mt-[100px] lg:mt-0">
-                    <div className="flex flex-col lg:flex-row items-center justify-center h-screen md:justify-between gap-0 sm:gap-12 lg:gap-20">
+                <div className="container mx-auto min-h-screen mt-[50px] sm:mt-[100px] md:mt-[110px] lg:mt-[80px]">
+                    <div className="flex flex-col lg:flex-row items-center justify-center h-screen md:justify-between gap-0 sm:gap-12 lg:gap-15">
                         {/* Left Column */}
                         <div
-                            className="w-full lg:w-1/2 space-y-6 sm:space-y-8 text-left lg:text-left order-1 lg:order-1 lg:mt-0"
+                            className="w-full lg:w-[60%] space-y-6 sm:space-y-8 text-left lg:text-left order-1 lg:order-1 lg:mt-0"
                             data-aos="fade-right"
                             data-aos-delay="200"
                         >
@@ -332,8 +332,8 @@ const Home = () => {
                                     data-aos-delay="1000"
                                 >
                                     <ThemedGradient>
-                                        Building innovative, functional, and user-friendly websites that turn ideas into practical digital solutions. 
-                                        Combining full-stack and frontend development experience with a growing interest in AI-assisted development to create responsive and reliable web applications.
+                                        Building innovative, functional, and user-friendly web applications that turn ideas into practical digital solutions. 
+                                        Combining full-stack and frontend development experience with a growing interest in AI-assisted development to create responsive, reliable software.
                                     </ThemedGradient>
                                 </p>
 
@@ -361,7 +361,7 @@ const Home = () => {
 
                         {/* Right Column - Lottie */}
                         <div
-                            className="w-full py-[10%] sm:py-0 lg:w-1/2 h-auto lg:h-[600px] xl:h-[750px] relative flex items-center justify-center order-2 lg:order-2 mt-8 lg:mt-0"
+                            className="hidden lg:flex w-full py-[10%] sm:py-0 lg:w-[50%] h-auto lg:h-[600px] xl:h-[750px] relative flex items-center justify-center order-2 lg:order-2 mt-8 lg:mt-0"
                             onMouseEnter={() => setIsHovering(true)}
                             onMouseLeave={() => setIsHovering(false)}
                             data-aos="fade-left"

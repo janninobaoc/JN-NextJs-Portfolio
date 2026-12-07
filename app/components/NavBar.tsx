@@ -15,6 +15,7 @@ const Navbar = () => {
   const navItems = [
     { href: "#Home", label: "Home" },
     { href: "#About", label: "About" },
+    { href: "#Experience", label: "Education and Experience" },
     { href: "#Portfolio", label: "Portfolio" },
     { href: "#Contact", label: "Contact" },
   ];
@@ -93,7 +94,7 @@ const Navbar = () => {
                   : "bg-gradient-to-r from-black via-gray-600 to-gray-800"
               }`}
             >
-              <img src="/img/profile6.png" alt="Logo" className="w-6 h-6 rounded-full" />
+              <img src="/img/profiles/profile6.png" alt="Logo" className="w-6 h-6 rounded-full" />
               JN
             </a>
             <ThemeToggle />

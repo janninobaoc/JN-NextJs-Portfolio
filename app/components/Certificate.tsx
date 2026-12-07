@@ -11,7 +11,6 @@ interface CertificateProps {
 }
 
 const Certificate = ({ img }: CertificateProps) => {
-  console.log("Certificate Image URL:", img);
   const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
@@ -36,14 +35,25 @@ const Certificate = ({ img }: CertificateProps) => {
         }}
       >
         {/* Certificate Image */}
-        <Box sx={{ position: "relative" }}>
+        <Box
+          sx={{
+            position: "relative",
+            width: "100%",
+            aspectRatio: "4 / 3",
+            overflow: "hidden",
+          }}
+        >
           <Image
             src={img}
             alt="Certificate"
-            width={500}
-            height={300}
+            fill
             className="certificate-image"
-            style={{ width: "100%", height: "auto", objectFit: "cover", filter: "contrast(1.10) brightness(0.9) saturate(1.1)" }}
+            sizes="(max-width: 600px) 100vw, 33vw"
+            style={{
+              objectFit: "cover",
+              filter: "contrast(1.10) brightness(0.9) saturate(1.1)",
+              cursor: "pointer",
+            }}
             onClick={handleOpen}
           />
         </Box>
