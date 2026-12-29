@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
-import { Lexend_Mega } from "next/font/google";
+// import { Lexend_Mega } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 
-const lexendMega = Lexend_Mega({
-  subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-lexend-mega",
+// const lexendMega = Lexend_Mega({
+//   subsets: ["latin"],
+//   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+//   variable: "--font-lexend-mega",
+// });
+
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-inter",
 });
 
 
@@ -24,7 +30,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${lexendMega.variable} font-sans text-gray-200`}>
+      {/* <body className={`${lexendMega.variable} font-sans text-gray-200`}> */}
+      <body className={`${inter.variable} font-sans text-gray-200`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           {children}
         </ThemeProvider>

@@ -26,7 +26,7 @@ export default function HeroBgHeading() {
     <div aria-hidden="true" className="hidden lg:flex pointer-events-none absolute inset-0 z-0 select-none overflow-hidden">
       <div
         ref={ref}
-        className={`absolute left-[10%] top-[35%] whitespace-nowrap pr-[0.15em] bg-gradient-to-b bg-clip-text text-[13vw] font-black leading-none tracking-[-0.15em] text-transparent transition-transform duration-500 ease-out ${isDark ? "from-white/10 to-white/[0.03]" : "from-black/10 to-black/[0.03]"
+        className={`absolute left-[20%] top-[35%] whitespace-nowrap pr-[0.15em] bg-gradient-to-b bg-clip-text text-[13vw] font-black leading-none tracking-[0.05em] text-transparent transition-transform duration-500 ease-out ${isDark ? "from-white/10 to-white/[0.03]" : "from-black/10 to-black/[0.03]"
           }`}>
         PORTFOLIO
       </div>

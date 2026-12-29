@@ -14,8 +14,8 @@ const Experience = () => {
   const mutedStyle = isDark ? "text-gray-400" : "text-gray-600";
 
   return (
-    <div id="Experience" className="h-auto pb-[10%] text-white overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%] mt-10 sm-mt-0">
-      <div className="relative z-10 max-w-7xl mx-auto px-[5%] lg:px-[6%]">
+    <div className="mt-20">
+      <div className="relative z-10 max-w-7xl mx-auto">
 
         {/* Section heading */}
         <div className="text-center mb-14 md:mb-20" data-aos="fade-up">

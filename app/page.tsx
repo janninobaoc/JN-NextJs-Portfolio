@@ -49,7 +49,6 @@ export default function LandingPage() {
             <main>
               <Home />
               <About />
-              <Experience />
               <Portfolio />
               <Contact />
             </main>

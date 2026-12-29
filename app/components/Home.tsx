@@ -43,8 +43,9 @@ const StatusBadge = memo(() => {
 
 const MAIN_TITLES = [
     ["Software", "Developer"],
-    ["Full Stack", "Developer"],
+    ["Frontend", "Developer"],
     ["PHP/Laravel", "Developer"],
+    ["AI", "Automation"],
 ];
 
 const MainTitle = memo(() => {
@@ -70,7 +71,7 @@ const TechStack = ({ label, icon: Icon }: { label: string; icon: React.ElementTy
 
     return (
         <div
-            className={`hidden sm:flex items-center gap-2 px-2 py-2 rounded-full backdrop-blur-sm border text-[12px] transition-colors ${isDark ? "bg-white/5 border-white/10 hover:bg-white/10" : "bg-black/5 border-black/20 hover:bg-black/10"
+            className={`flex items-center justify-center gap-2 px-2 py-2 rounded-full backdrop-blur-sm border text-[11px] sm:text-[12px] transition-colors ${isDark ? "bg-white/5 border-white/10 hover:bg-white/10" : "bg-black/5 border-black/20 hover:bg-black/10"
                 }`}
         >
             <Icon className="h-3 w-3 text-[#a855f7]" />
@@ -154,7 +155,7 @@ const TECH_STACK = [
     { label: "JavaScript & Next.js", icon: LayoutTemplate },
     { label: "API Integration", icon: Plug },
     { label: "Workflow Automation", icon: Workflow },
-    { label: "Zapier, N8N & GHL", icon: Filter },
+    { label: "Zapier, n8n & GHL", icon: Filter },
     { label: "AI Automation", icon: BrainCircuit },
 ];
 
@@ -214,7 +215,7 @@ const Home = () => {
                                 <StatusBadge />
                                 <MainTitle />
                                 <p
-                                    className="mx-auto lg:mx-0 max-w-full sm:max-w-lg xl:max-w-xl text-sm sm:text-base text-gray-400 font-light leading-relaxed tracking-tight [word-spacing:-0.1em]"
+                                    className="mx-auto lg:mx-0 max-w-full sm:max-w-lg xl:max-w-xl text-sm sm:text-base text-gray-400 font-light leading-[1.8] tracking-normal"
                                     data-aos="fade-up"
                                     data-aos-delay="1000"
                                 >
@@ -231,11 +232,11 @@ const Home = () => {
                                     <CTAButton href="#Portfolio" text="Projects" icon={BriefcaseBusiness} />
                                 </div>
 
-                                <div className="hidden 2xl:flex flex-wrap gap-3 justify-start" data-aos="fade-up" data-aos-delay="1200">
+                                <div className="grid grid-cols-2 sm:grid-cols-3 w-fit max-w-full mx-auto lg:mx-0 gap-2 sm:gap-3" data-aos="fade-up" data-aos-delay="1200">
                                     {TECH_STACK.map((tech) => (
                                         <TechStack key={tech.label} {...tech} />
                                     ))}
-                                </div>
+                                </div>  
                             </div>
                         </div>
 

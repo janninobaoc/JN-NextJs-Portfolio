@@ -1,235 +1,62 @@
 "use client";
 
-import { useEffect, memo, useMemo } from "react";
+import { useEffect, memo, useMemo, useState, useCallback } from "react";
 import Image from "next/image";
-import { FileText, Code, Award, Globe, LucideIcon, ArrowUpRight, Sparkles } from "lucide-react";
+import { FileText, Code, Award, Globe, LucideIcon, ArrowUpRight, Sparkles, Grip, Plug, Bot, ClipboardCheck } from "lucide-react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import ThemedGradient from "./ThemedGradient";
 import { useTheme } from "next-themes";
 import { projects, certificates } from "@/lib/data";
+import AboutBgHeading from "./AboutBgHeading"
+import Experience from "./Experience";
 
 interface StatCardProps {
-  icon: LucideIcon;        // Type for Lucide icons
-  color: string;           // Tailwind gradient classes
-  value: number | string;  // The value to display
-  label: string;           // Label text
-  description: string;     // Description text
-  animation?: string;      // Optional AOS animation
+  icon: LucideIcon;
+  color: string;
+  value: number | string;
+  label: string;
+  description: string;
+  animation?: string;
 }
 
-const Header = memo(() => (
-  <div className="text-center lg:mb-8 mb-2 px-[5%]">
-    <div className="inline-block relative group">
-      <h2
-        className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]"
-        data-aos="zoom-in-up"
-        data-aos-duration="600"
-      >
-        About Me
-      </h2>
-    </div>
-    <p
-      className="mt-2 text-gray-400 max-w-2xl mx-auto text-base sm:text-lg flex items-center justify-center gap-2"
-      data-aos="zoom-in-up"
-      data-aos-duration="800"
-    >
-      <Sparkles className="w-5 h-5 text-purple-400" />
-      <ThemedGradient>
-        Bringing ideas to life through digital experiences
-      </ThemedGradient>
-      <Sparkles className="w-5 h-5 text-purple-400" />
-    </p>
-  </div>
-));
-
-
-const ProfileImage = memo(() => {
+const StatCard = memo(({ value, label, animation }: StatCardProps) => {
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
 
   return (
-    <div className="flex justify-end items-center sm:p-12 sm:py-0 sm:pb-0 p-0 py-2 pb-2">
-      <div
-        className="relative group"
-        data-aos="fade-up"
-        data-aos-duration="1000"
+    <div
+      data-aos={animation}
+      data-aos-duration={1300}
+      className={`py-3 text-center sm:py-0 sm:px-6 sm:text-left sm:first:pl-0 ${isDark ? "border-white/10" : "border-black/10"
+        } border-t first:border-t-0 sm:border-t-0 sm:border-l sm:first:border-l-0`}
+    >
+      <p className="text-3xl md:text-4xl font-black leading-none bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent">
+        {value}
+      </p>
+      <p
+        className={`mt-2 text-xs font-bold uppercase tracking-widest ${isDark ? "text-gray-500" : "text-gray-600"
+          }`}
       >
-        {/* Glow background (desktop only) */}
-        <div className="absolute -inset-6 z-0 hidden sm:block opacity-30">
-          <div
-            className={`absolute inset-0 rounded-full blur-2xl animate-spin-slower
-              ${isDark
-                ? "bg-gradient-to-r from-violet-600 via-indigo-500 to-purple-600"
-                : "bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-300"}
-            `}
-          />
-          <div
-            className={`absolute inset-0 rounded-full blur-2xl animate-pulse-slow opacity-50
-              ${isDark
-                ? "bg-gradient-to-l from-fuchsia-500 via-rose-500 to-pink-600"
-                : "bg-gradient-to-l from-pink-300 via-rose-300 to-fuchsia-300"}
-            `}
-          />
-          <div
-            className={`absolute inset-0 rounded-full blur-2xl animate-float opacity-40
-              ${isDark
-                ? "bg-gradient-to-t from-blue-600 via-cyan-500 to-teal-400"
-                : "bg-gradient-to-t from-blue-300 via-cyan-300 to-teal-300"}
-            `}
-          />
-        </div>
-
-        <div className="relative">
-          <div
-            className={`w-72 h-72 sm:w-80 sm:h-80 rounded-full overflow-hidden
-              transform transition-all duration-700 group-hover:scale-105
-              ${isDark
-                ? "shadow-[0_0_40px_rgba(120,119,198,0.3)]"
-                : "shadow-[0_20px_40px_rgba(0,0,0,0.15)]"}
-            `}
-          >
-            {/* Border */}
-            <div
-              className={`absolute inset-0 rounded-full z-20 transition-all duration-700 group-hover:scale-105
-                ${isDark
-                  ? "border-0 border-white/20 group-hover:border-white/40"
-                  : "border-0 border-black/10 group-hover:border-black/20"}
-              `}
-            />
-
-            {/* Overlays (desktop only) */}
-            {/* <div
-              className={`absolute inset-0 z-10 transition-opacity duration-700 hidden sm:block
-                ${isDark
-                  ? "bg-gradient-to-b from-black/20 via-transparent to-black/40 group-hover:opacity-0"
-                  : "bg-gradient-to-b from-white/40 via-transparent to-white/20 group-hover:opacity-0"}
-              `}
-            /> */}
-
-            <div
-              className={`absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 hidden sm:block
-                ${isDark
-                  ? "bg-gradient-to-t from-purple-500/20 via-transparent to-blue-500/20"
-                  : "bg-gradient-to-t from-indigo-300/30 via-transparent to-purple-300/30"}
-              `}
-            />
-
-            <img
-              src="/img/profiles/profile6.png"
-              alt="Profile"
-              className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:rotate-2"
-              loading="lazy"
-            />
-
-            {/* Hover shine (desktop only) */}
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-700 z-20 hidden sm:block">
-              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/30 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-              <div className="absolute inset-0 bg-gradient-to-bl from-transparent via-white/20 to-transparent transform translate-y-full group-hover:-translate-y-full transition-transform duration-1000 delay-100" />
-              <div
-                className={`absolute inset-0 rounded-full scale-0 group-hover:scale-100 transition-transform duration-700 animate-pulse-slow
-                  ${isDark ? "border-8 border-white/10" : "border-8 border-black/5"}
-                `}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+        {label}
+      </p>
     </div>
   );
 });
 
-const StatCard = memo(
-  ({ icon: Icon, color, value, label, description, animation }: StatCardProps) => {
-    const { resolvedTheme } = useTheme();
-    const isDark = resolvedTheme === "dark";
-
-    return (
-      <div data-aos={animation} data-aos-duration={1300} className="relative group">
-        <div
-          className={`relative z-10 backdrop-blur-lg rounded-2xl p-6 overflow-hidden transition-all duration-300
-            hover:scale-105 hover:shadow-2xl h-full flex flex-col justify-between
-            ${isDark
-              ? "bg-gray-900/50 border border-white/10"
-              : "bg-white/70 border border-black/10"}
-          `}
-        >
-          {/* Gradient overlay */}
-          <div
-            className={`absolute -z-10 inset-0 bg-gradient-to-br ${color}
-              ${isDark
-                ? "opacity-10 group-hover:opacity-20"
-                : "opacity-20 group-hover:opacity-30"}
-              transition-opacity duration-300
-            `}
-          ></div>
-
-          {/* Top row */}
-          <div className="flex items-center justify-between mb-4">
-            <div
-              className={`w-16 h-16 rounded-full flex items-center justify-center transition-transform group-hover:rotate-6
-                ${isDark ? "bg-white/10" : "bg-black/5"}
-              `}
-            >
-              <Icon
-                className={`w-8 h-8 ${isDark ? "text-white" : "text-gray-800"}`}
-              />
-            </div>
-
-            <span
-              className={`text-4xl font-bold
-                ${isDark ? "text-white" : "text-gray-900"}
-              `}
-              data-aos="fade-up-left"
-              data-aos-duration="1500"
-              data-aos-anchor-placement="top-bottom"
-            >
-              {value}
-            </span>
-          </div>
-
-          {/* Bottom content */}
-          <div>
-            <p
-              className={`text-sm uppercase tracking-wider mb-2
-                ${isDark ? "text-gray-300" : "text-gray-600"}
-              `}
-              data-aos="fade-up"
-              data-aos-duration="800"
-              data-aos-anchor-placement="top-bottom"
-            >
-              {label}
-            </p>
-
-            <div className="flex items-center justify-between">
-              <p
-                className={`text-xs
-                  ${isDark ? "text-gray-400" : "text-gray-500"}
-                `}
-                data-aos="fade-up"
-                data-aos-duration="1000"
-                data-aos-anchor-placement="top-bottom"
-              >
-                {description}
-              </p>
-
-              <ArrowUpRight
-                className={`w-4 h-4 transition-colors
-                  ${isDark
-                    ? "text-white/50 group-hover:text-white"
-                    : "text-gray-500 group-hover:text-gray-900"}
-                `}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-);
+const SERVICES = [
+  { icon: Code, title: "Web Dev", text: "Responsive web applications with PHP, Laravel, JavaScript and Next.js." },
+  { icon: Plug, title: "API & Database", text: "REST API integration, backend development and database management." },
+  { icon: Bot, title: "AI Automation", text: "Automated workflows with Zapier, n8n, GHL and AI-powered tools." },
+  { icon: ClipboardCheck, title: "QA Testing", text: "Functional testing, automation QA and defect tracking." },
+];
 
 
 const AboutPage = () => {
+  const [text, setText] = useState("");
+  const [isTyping, setIsTyping] = useState(true);
+  const [wordIndex, setWordIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
   const totalProjects = projects.length;
   const totalCertificates = certificates.length;
 
@@ -242,13 +69,13 @@ const AboutPage = () => {
     (today.getDate() < startDate.getDate() ? 1 : 0);
 
   const YearExperience = (Math.max(0, totalMonths) / 12).toFixed(1);
-  
+
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
-
-  useEffect(() => {
-    AOS.init({ once: false });
-  }, []);
+  const TYPING_SPEED = 100;
+  const ERASING_SPEED = 50;
+  const PAUSE_DURATION = 2000;
+  const WORDS = ["Software Developer", "CCT Graduate Major in Soft Dev", "Tech Enthusiast", "Lifelong Learner", "Learning AI Automation"];
 
   const statsData = useMemo(() => [
     { icon: Code, color: "from-[#6366f1] to-[#a855f7]", value: totalProjects, label: "Total Projects", description: "Innovative web solutions crafted", animation: "fade-right" },
@@ -256,70 +83,136 @@ const AboutPage = () => {
     { icon: Globe, color: "from-[#6366f1] to-[#a855f7]", value: YearExperience, label: "Years of Experience", description: "Continuous learning journey", animation: "fade-left" },
   ], [totalProjects, totalCertificates, YearExperience]);
 
+  const handleTyping = useCallback(() => {
+    if (isTyping) {
+      if (charIndex < WORDS[wordIndex].length) {
+        setText((prev) => prev + WORDS[wordIndex][charIndex]);
+        setCharIndex((prev) => prev + 1);
+      } else {
+        setTimeout(() => setIsTyping(false), PAUSE_DURATION);
+      }
+    } else {
+      if (charIndex > 0) {
+        setText((prev) => prev.slice(0, -1));
+        setCharIndex((prev) => prev - 1);
+      } else {
+        setWordIndex((prev) => (prev + 1) % WORDS.length);
+        setIsTyping(true);
+      }
+    }
+  }, [charIndex, isTyping, wordIndex]);
+
+
+  useEffect(() => {
+    AOS.init({ once: false });
+  }, []);
+
+  useEffect(() => {
+    const timeout = setTimeout(handleTyping, isTyping ? TYPING_SPEED : ERASING_SPEED);
+    return () => clearTimeout(timeout);
+  }, [handleTyping, isTyping]);
+
   return (
-    <div className="h-auto pb-[10%] text-white overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%] mt-10 sm-mt-0" id="About">
-      <Header />
-      <div className="w-full mx-auto pt-8 sm:pt-12 relative">
-        <div className="flex flex-col-reverse lg:grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <div className="relative h-auto pb-[10%] text-white overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%]" id="About">
+      <AboutBgHeading />
+      <div className="container mx-auto relative">
+        <div className="flex flex-col-reverse lg:grid lg:grid-cols-[45fr_55fr] xl:grid-cols-[40fr_60fr] gap-10 lg:gap-12 items-center">
+          <div
+            className="hidden lg:block relative w-full lg:self-stretch"
+            data-aos="fade-right"
+            data-aos-delay="200"
+          >
+            <img
+              src="/img/profiles/about-profile.png"
+              alt="Jan Niño Baoc"
+              className="w-full opacity-90 lg:absolute lg:inset-0 lg:h-full lg:object-cover lg:object-top [mask-image:linear-gradient(to_bottom,black_75%,transparent)]"
+            />
+          </div>
           <div className="space-y-6 text-center lg:text-left">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">Hello, I'm</span>
-              <span className="block mt-2 text-gray-200">
-                <ThemedGradient>
-                  Jan Niño Baoc
-                </ThemedGradient>
-              </span>
-            </h2>
-            <p className="text-base sm:text-xl lg:text-lg text-gray-400 leading-relaxed text-justify pb-4 sm:pb-0">
+            <div
+              data-aos="fade-right"
+              className="flex flex-row items-start justify-center lg:justify-start gap-6 sm:gap-10"
+            >
+              <h2 className="shrink-0 text-left font-black uppercase leading-[1.02] text-[clamp(30px,9vw,60px)] lg:text-[clamp(34px,4.4vw,60px)] tracking-[-1.5px]">
+                <span className="block pr-[0.15em] text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
+                  About
+                </span>
+                <span className="block mt-1 sm:mt-2 pr-[0.15em]">
+                  <ThemedGradient>Me.</ThemedGradient>
+                </span>
+              </h2>
+
+              {/* Typing text on the right */}
+              <div className="flex min-w-0 flex-1 sm:flex-none flex-col items-start pt-1 sm:pt-3 text-left" data-aos="fade-up" data-aos-delay="200">
+                <div className="min-h-10 sm:min-h-8">
+                  <span className={`text-xs sm:text-base font-semibold ${isDark ? "text-gray-300" : "text-gray-700"}`}>
+                    {text}
+                  </span>
+                  <span className="ml-1 inline-block h-4 sm:h-5 w-[3px] align-middle bg-gradient-to-t from-[#6366f1] to-[#a855f7] animate-blink"></span>
+                </div>
+                <span className="block h-0.5 w-10 bg-gradient-to-r from-[#6366f1] to-[#a855f7] shadow-[0_0_10px_#a855f7]" />
+              </div>
+            </div>
+            <p
+              data-aos="fade-up"
+              data-aos-delay="100"
+              className="mx-auto lg:mx-0 max-w-full sm:max-w-lg xl:max-w-2xl text-sm sm:text-base text-gray-400 font-light leading-[1.8] tracking-normal">
               <ThemedGradient>
                 Software Developer with almost 3 years of experience in full-stack and frontend web development,
-                specializing in building and maintaining reliable, responsive, and user-friendly web applications.
-                Passionate about solving technical challenges,
-                continuously improving my skills, and currently exploring AI technologies and automation to enhance my development workflow.
+                building and maintaining responsive web applications. Experienced in backend development,
+                REST API integration, database management, and Automation Quality Assurance, including functional testing and defect tracking.
+                Skilled in solving technical challenges, improving application functionality,
+                and exploring AI tools and workflow automation to streamline processes.
               </ThemedGradient>
             </p>
 
+            <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4 gap-4">
+              {SERVICES.map(({ icon: Icon, title, text }, i) => (
+                <div
+                  key={title}
+                  data-aos="fade-up"
+                >
+                  <div
+                    className={`h-full rounded-2xl border p-4 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#a855f7]/70 hover:shadow-[0_0_24px_rgba(168,85,247,0.35)] ${isDark ? "border-white/10 bg-white/[0.02]" : "border-black/10 bg-white/70"
+                      }`}
+                  >
+                    <Icon className="h-6 w-6 text-[#a855f7]" />
+                    <h3 className={`mt-4 text-[11px] xl:text-xs font-black uppercase leading-snug tracking-normal xl:tracking-wide break-words ${isDark ? "text-white" : "text-gray-900"}`}>
+                      {title}
+                    </h3>
+                    <p className={`mt-3 text-[12px] leading-relaxed tracking-tight [word-spacing:-0.1em] ${isDark ? "text-gray-400" : "text-gray-600"}`}>
+                      {text}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
             {/* Quote Section */}
-            <div className="relative bg-gradient-to-br from-[#6366f1]/5 via-transparent to-[#a855f7]/5 border border-gradient-to-r border-[#6366f1]/30 rounded-2xl p-4 my-6 backdrop-blur-md shadow-2xl overflow-hidden">
+            <div className="relative flex items-center justify-between gap-3 sm:gap-4 bg-gradient-to-br from-[#6366f1]/5 via-transparent to-[#a855f7]/5 border border-[#6366f1]/30 rounded-xl sm:rounded-2xl p-3 sm:p-4 my-4 sm:my-6 backdrop-blur-md shadow-2xl overflow-hidden">
               <div className="absolute top-2 right-4 w-16 h-16 bg-gradient-to-r from-[#6366f1]/20 to-[#a855f7]/20 rounded-full blur-xl"></div>
               <div className="absolute -bottom-4 -left-2 w-12 h-12 bg-gradient-to-r from-[#a855f7]/20 to-[#6366f1]/20 rounded-full blur-lg"></div>
+
               <blockquote
-                className={`text-center lg:text-left italic font-medium text-sm relative z-10 pl-6
-                  ${isDark ? "text-gray-300" : "text-gray-700"}`}
+                className={`relative z-10 flex-1 min-w-0 pl-1 sm:pl-6 text-left italic font-normal text-xs sm:text-sm md:text-base leading-relaxed ${isDark ? "text-gray-300" : "text-gray-700"
+                  }`}
               >
                 "AI as a tool for professionals, not a substitute."
               </blockquote>
-            </div>
 
-            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 lg:gap-4 lg:px-0 w-full">
-              {/* <a href="#" className="w-full lg:w-auto">
-                <button className="w-full lg:w-auto sm:px-6 py-2 sm:py-3 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center lg:justify-start gap-2 shadow-lg hover:shadow-xl">
-                  <FileText className="w-4 h-4 sm:w-5 sm:h-5" /> Download CV
-                </button>
-              </a> */}
-              <a
-                href="/resume/jan-nino-baoc.pdf"
-                download="Jan-Nino-Baoc-CV.pdf"
-                className="w-full lg:w-auto sm:px-6 py-2 sm:py-3 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center lg:justify-start gap-2 shadow-lg hover:shadow-xl"
-              >
-                <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
-                Download Resume
-              </a>
-              <a href="#Portfolio" className="w-full lg:w-auto">
-                <button className="w-full lg:w-auto sm:px-6 py-2 sm:py-3 rounded-lg border border-[#a855f7]/50 text-[#a855f7] font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center lg:justify-start gap-2 hover:bg-[#a855f7]/10">
-                  <Code className="w-4 h-4 sm:w-5 sm:h-5" /> View Projects
-                </button>
-              </a>
+              <Grip className="relative z-10 h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#a855f7]" />
+            </div>
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-3  border-y py-6 ${isDark ? "border-white/10" : "border-black/10"
+                }`}
+            >
+              {statsData.map((stat) => (
+                <StatCard key={stat.label} {...stat} />
+              ))}
             </div>
           </div>
-          <ProfileImage />
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 cursor-pointer">
-          {statsData.map((stat) => (
-            <StatCard key={stat.label} {...stat} />
-          ))}
-        </div>
+        <Experience />
       </div>
     </div>
   );
