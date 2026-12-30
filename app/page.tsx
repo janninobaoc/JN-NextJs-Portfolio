@@ -8,6 +8,7 @@ import Home from "./components/Home";
 import Experience from "./components/Experience";
 import About from "./components/About";
 import Portfolio from "./components/Portfolio";
+import Expertise from "./components/Expertise";
 import Contact from "./components/Contact";
 import Navbar from "./components/NavBar";
 import Footer from "./components/Footer";
@@ -50,6 +51,7 @@ export default function LandingPage() {
               <Home />
               <About />
               <Portfolio />
+              <Expertise />
               <Contact />
             </main>
             <Footer />

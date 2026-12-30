@@ -239,3 +239,30 @@ export const automation_projects = [
   },
 ];
 
+export const expertise = [
+    {
+        title: "Web Development",
+        text: "Responsive web applications and online systems using PHP, Laravel, JavaScript and Next.js, from interface to testing and deployment.",
+    },
+    {
+        title: "API & System Integration",
+        text: "Connecting applications through REST APIs, with backend development and database management to keep data flowing between systems.",
+    },
+    {
+        title: "Workflow Automation",
+        text: "Automated flows with Zapier and n8n for form intake, data syncing and notifications, reducing manual work.",
+    },
+    {
+        title: "AI Automation",
+        text: "AI-assisted workflows for tasks such as job search and ATS-friendly resume tailoring, with results saved for tracking.",
+    },
+    {
+        title: "CRM & Funnels",
+        text: "Exploring GoHighLevel for CRM setup, sales pipelines, funnels and business automation.",
+    },
+    {
+        title: "Quality Assurance",
+        text: "Functional and automation testing, defect tracking and checks that keep applications reliable before release.",
+    },
+];
+
