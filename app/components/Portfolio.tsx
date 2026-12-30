@@ -14,72 +14,73 @@ import Box from "@mui/material/Box";
 import CardProject from "../components/CardProject";
 import TechStackIcon from "../components/TechStackIcon";
 import Certificate from "../components/Certificate";
-import { projects, certificates, techStacks } from "@/lib/data";
+import Automation from "../components/Automation";
+import { projects, certificates, techStacks, categories, automation_projects } from "@/lib/data";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { Code, Award, Boxes, Workflow, Zap, Megaphone, ExternalLink, type LucideIcon } from "lucide-react";
+import { Code, Award, Boxes, Workflow, Zap, Megaphone, ExternalLink, type LucideIcon, Webhook } from "lucide-react";
 import { useSearchParams } from 'next/navigation';
 import ThemedGradient from "./ThemedGradient";
 
-// type AutomationCategory = {
-//     title: string;
-//     description: string;
-//     badges: string[];
-//     icon: LucideIcon;
-// };
+type AutomationCategory = {
+    title: string;
+    description: string;
+    badges: string[];
+    icon: LucideIcon;
+};
 
-// type AutomationProject = {
-//     title: string;
-//     description: string;
-//     category: string;
-//     badges: string[];
-//     icon: LucideIcon;
-// };
+type AutomationProject = {
+    title: string;
+    description: string;
+    category: string;
+    badges: string[];
+    icon: LucideIcon;
+};
 
-// const automationCategories: AutomationCategory[] = [
-//     {
-//         title: "GoHighLevel (GHL)",
-//         description: "CRM, funnels, pipelines, and business automation.",
-//         badges: ["CRM", "Funnels", "Pipelines"],
-//         icon: Workflow,
-//     },
-//     {
-//         title: "n8n Automation",
-//         description: "Workflow automation and app integrations.",
-//         badges: ["Workflows", "Integrations", "Automation"],
-//         icon: Zap,
-//     },
-//     {
-//         title: "Affiliate Marketing",
-//         description: "Product promotion, content, and automation.",
-//         badges: ["Content", "Promotion", "Automation"],
-//         icon: Megaphone,
-//     },
-// ];
+const automationCategories: AutomationCategory[] = [
+    {
+        title: "GoHighLevel (GHL)",
+        description: "CRM, funnels, pipelines, and business automation.",
+        badges: ["CRM", "Funnels", "Pipelines"],
+        icon: Workflow,
+    },
+    {
+        title: "n8n Automation",
+        description: "Workflow automation and app integrations.",
+        badges: ["Workflows", "Integrations", "Automation"],
+        icon: Zap,
+    },
+    {
+        title: "Zapier Automation",
+        description: "App integrations, triggers, and automated workflows.",
+        badges: ["Zapier", "Integration", "Automation"],
+        icon: Webhook,
+    },
+];
 
-// const automationProjects: AutomationProject[] = [
-//     {
-//         title: "GHL CRM & Funnel Setup",
-//         description: "Sample concept: outline a CRM workspace, sales pipeline, and funnel structure. Replace this copy with details of your actual setup.",
-//         category: "Sample / learning project",
-//         badges: ["GoHighLevel", "CRM", "Funnels"],
-//         icon: Workflow,
-//     },
-//     {
-//         title: "n8n – Lead Processing Automation",
-//         description: "Sample concept: map a lead-processing workflow and its app connections. Replace this copy with your actual workflow and integrations.",
-//         category: "Sample / learning project",
-//         badges: ["n8n", "Workflow", "Integrations"],
-//         icon: Zap,
-//     },
-//     {
-//         title: "Affiliate Marketing Content Setup",
-//         description: "Sample concept: outline product promotion content and supporting automation. Replace this copy with your real channels, tools, and examples.",
-//         category: "Sample / learning project",
-//         badges: ["Affiliate Marketing", "Content", "Automation"],
-//         icon: Megaphone,
-//     },
-// ];
+const automationProjects: AutomationProject[] = [
+    {
+        title: "GHL CRM & Funnel Setup",
+        description: "Sample concept: outline a CRM workspace, sales pipeline, and funnel structure. Replace this copy with details of your actual setup.",
+        category: "Sample / learning project",
+        badges: ["GoHighLevel", "CRM", "Funnels"],
+        icon: Workflow,
+    },
+    {
+        title: "n8n – Lead Processing Automation",
+        description: "Sample concept: map a lead-processing workflow and its app connections. Replace this copy with your actual workflow and integrations.",
+        category: "Sample / learning project",
+        badges: ["n8n", "Workflow", "Integrations"],
+        icon: Zap,
+    },
+    {
+        title: "Zapier Lead Capture Workflow",
+        description: "Sample concept: a new form submission triggers a Zap that saves the lead to a spreadsheet, sends a follow-up email and notifies the team. Replace this copy with your real apps, triggers, and results.",
+        category: "Sample / learning project",
+        badges: ["Zapier", "Lead Capture", "Automation"],
+        icon: Webhook,
+    },
+];
 
 type ToggleButtonProps = {
     onClick: () => void;
@@ -177,8 +178,10 @@ function a11yProps(index: number) {
 
 export default function FullWidthTabs() {
     const muiTheme = useMuiTheme();
-    // const { resolvedTheme } = useNextTheme();
-    // const isDark = resolvedTheme === "dark";
+    const { resolvedTheme } = useNextTheme();
+    const isDark = resolvedTheme === "dark";
+    const heading = isDark ? "text-white" : "text-gray-900";
+    const muted = isDark ? "text-gray-400" : "text-gray-600";
     const [value, setValue] = useState(0);
     const [showAllProjects, setShowAllProjects] = useState(false);
     const [showAllCertificates, setShowAllCertificates] = useState(false);
@@ -227,15 +230,20 @@ export default function FullWidthTabs() {
     const displayedProjects = showAllProjects ? projects : projects.slice(0, initialItems);
     const displayedCertificates = showAllCertificates ? certificates : certificates.slice(0, initialItems);
     return (
-        <div className="md:px-[10%] px-[5%] w-full sm:mt-0 mt-[3rem] overflow-x-hidden" id="Portfolio">
+        <div className="md:px-[10%] px-[5%] w-full sm:mt-0 mt-[3rem] overflow-x-clip" id="Portfolio">
             {/* Header */}
             <div className="text-center pb-10" data-aos="fade-up" data-aos-duration="1000">
-                <h2 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
-                    Portfolio Showcase
+                <h2 className="font-black uppercase leading-[1.1] tracking-[-1.5px] text-[clamp(24px,4.4vw,60px)]">
+                    <span className="pr-[0.05em] text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
+                        Portfolio
+                    </span>{" "}
+                    <span className="pr-[0.05em]">
+                        <ThemedGradient>Showcase.</ThemedGradient>
+                    </span>
                 </h2>
                 <p className="text-slate-400 max-w-2xl mx-auto text-sm md:text-base mt-2">
                     <ThemedGradient>
-                        Explore the projects, certifications, and technologies that define my professional growth.
+                        Explore the projects, certifications, technologies, and AI automation worflows that define my professional growth.
                     </ThemedGradient>
                 </p>
             </div>
@@ -274,14 +282,17 @@ export default function FullWidthTabs() {
                         indicatorColor="secondary"
                         variant="fullWidth"
                         sx={{
-                            minHeight: "70px",
+                            minHeight: { xs: "60px", sm: "70px" },
                             "& .MuiTab-root": {
-                                fontSize: { xs: "0.9rem", md: "1rem" },
+                                minWidth: 0,
+                                fontSize: { xs: "0.65rem", sm: "0.85rem", md: "1rem" },
                                 fontWeight: "600",
+                                lineHeight: 1.2,
                                 color: "#94a3b8",
                                 textTransform: "none",
-                                padding: "20px 0",
-                                margin: "8px",
+                                whiteSpace: "normal",
+                                padding: { xs: "10px 2px", sm: "20px 4px" },
+                                margin: { xs: "4px 0", sm: "8px 0" },
                                 borderRadius: "12px",
                                 transition: "all 0.4s",
                                 "&:hover": {
@@ -295,29 +306,30 @@ export default function FullWidthTabs() {
                                 },
                             },
                             "& .MuiTabs-indicator": { height: 0 },
-                            "& .MuiTabs-flexContainer": { gap: "8px" },
+                            "& .MuiTabs-flexContainer": {
+                                gap: { xs: "4px", sm: "8px" },
+                                px: { xs: "4px", sm: "8px" },
+                            },
                         }}
                     >
                         <Tab icon={<Code className="mb-2 w-5 h-5" />} label="Projects" {...a11yProps(0)} />
                         <Tab icon={<Award className="mb-2 w-5 h-5" />} label="Certificates" {...a11yProps(1)} />
                         <Tab icon={<Boxes className="mb-2 w-5 h-5" />} label="Tech Stack" {...a11yProps(2)} />
-                        {/* <Tab icon={<Workflow className="mb-2 w-5 h-5" />} label="Automation & Marketing" wrapped {...a11yProps(3)} /> */}
+                        <Tab icon={<Workflow className="mb-2 w-5 h-5" />} label="AI Automation" wrapped {...a11yProps(3)} />
                     </Tabs>
                 </AppBar>
 
                 <div
-                    // axis={muiTheme.direction === "rtl" ? "x-reverse" : "x"}
-                    // index={value}
-                    // onChangeIndex={setValue}
-                    // style={{ height: "fit-content", overflow: "hidden" }}
+                // axis={muiTheme.direction === "rtl" ? "x-reverse" : "x"}
+                // index={value}
+                // onChangeIndex={setValue}
+                // style={{ height: "fit-content", overflow: "hidden" }}
                 >
                     {/* Projects */}
                     <TabPanel value={value} index={0} dir={muiTheme.direction}>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div className="flex flex-col gap-10">
                             {displayedProjects.map((project, index) => (
-                                <div key={project.id || index} data-aos="fade-up" data-aos-duration="1000">
-                                    <CardProject {...project} />
-                                </div>
+                                <CardProject key={project.id || index} {...project} index={index} />
                             ))}
                         </div>
                         {projects.length > initialItems && (
@@ -354,131 +366,62 @@ export default function FullWidthTabs() {
                         </div>
                     </TabPanel>
 
-                    {/* Automation & Marketing */}
-                    {/* <TabPanel value={value} index={3} dir={muiTheme.direction}>
+                    {/* AI Automation */}
+                    <TabPanel value={value} index={3} dir={muiTheme.direction}>
                         <div className="space-y-10 pb-[5%]">
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                                {automationCategories.map((category, index) => {
-                                    const Icon = category.icon;
 
-                                    return (
-                                        <article
-                                            key={category.title}
-                                            data-aos="fade-up"
-                                            data-aos-duration="1000"
-                                            data-aos-delay={index * 100}
-                                            className={`group relative overflow-hidden rounded-2xl border p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10 ${isDark
-                                                ? "bg-[#111127]/70 border-white/10 hover:border-purple-400/40"
-                                                : "bg-white/70 border-black/10 hover:border-purple-300"
-                                                }`}
-                                        >
-                                            <div className="flex items-start gap-4">
-                                                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6366f1] to-[#a855f7] text-white shadow-lg shadow-purple-500/20">
-                                                    <Icon className="h-6 w-6" aria-hidden="true" />
-                                                </div>
-                                                <div>
-                                                    <h3 className={`text-lg font-semibold ${isDark ? "text-white" : "text-gray-900"}`}>
-                                                        {category.title}
-                                                    </h3>
-                                                    <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-gray-400" : "text-gray-600"}`}>
-                                                        {category.description}
-                                                    </p>
-                                                </div>
+                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+                                {categories.map(({ title, description, badges, icon: Icon }, index) => (
+                                    <article
+                                        key={title}
+                                        data-aos="fade-up"
+                                        data-aos-delay={index * 100}
+                                        className={`h-full rounded-2xl border p-4 sm:p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-purple-400/50 ${isDark
+                                                ? "bg-[#111127]/70 border-white/10"
+                                                : "bg-white/70 border-black/10"
+                                            }`}
+                                    >
+                                        <div className="flex items-start gap-3 sm:gap-4">
+                                            <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6366f1] to-[#a855f7] text-white">
+                                                <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
                                             </div>
-                                            <div className="mt-5 flex flex-wrap gap-2">
-                                                {category.badges.map((badge) => (
-                                                    <span
-                                                        key={badge}
-                                                        className={`rounded-full border px-3 py-1 text-xs font-medium ${isDark
-                                                            ? "border-purple-400/30 bg-purple-500/10 text-purple-200"
-                                                            : "border-purple-300 bg-purple-50 text-purple-700"
-                                                            }`}
-                                                    >
-                                                        {badge}
-                                                    </span>
-                                                ))}
+
+                                            <div className="min-w-0 flex-1">
+                                                <h3 className={`text-base sm:text-lg font-semibold ${heading}`}>
+                                                    {title}
+                                                </h3>
+
+                                                <p className={`mt-2 text-xs sm:text-sm leading-relaxed ${muted}`}>
+                                                    {description}
+                                                </p>
                                             </div>
-                                        </article>
-                                    );
-                                })}
+                                        </div>
+
+                                        <div className="mt-4 sm:mt-5 flex flex-wrap gap-2">
+                                            {badges.map((badge) => (
+                                                <span
+                                                    key={badge}
+                                                    className="rounded-full bg-[#a855f7]/15 px-2.5 sm:px-3 py-1 text-[10px] sm:text-xs font-medium text-[#a855f7]"
+                                                >
+                                                    {badge}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </article>
+                                ))}
                             </div>
-
                             <section aria-labelledby="automation-projects-heading">
-                                <h3
-                                    id="automation-projects-heading"
-                                    className={`mb-5 text-xl font-semibold md:text-2xl ${isDark ? "text-white" : "text-gray-900"}`}
-                                >
+                                <h3 id="automation-projects-heading" className={`mb-5 text-xl font-semibold md:text-2xl ${heading}`}>
                                     Featured Work &amp; Learning Projects
                                 </h3>
-                                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-                                    {automationProjects.map((project, index) => {
-                                        const Icon = project.icon;
-
-                                        return (
-                                            <article
-                                                key={project.title}
-                                                data-aos="fade-up"
-                                                data-aos-duration="1000"
-                                                data-aos-delay={index * 100}
-                                                className={`group overflow-hidden rounded-2xl border backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10 ${isDark
-                                                    ? "bg-[#111127]/70 border-white/10 hover:border-purple-400/40"
-                                                    : "bg-white/70 border-black/10 hover:border-purple-300"
-                                                    }`}
-                                            >
-                                                <div className={`relative flex aspect-video items-center justify-center overflow-hidden border-b ${isDark
-                                                    ? "border-white/10 bg-gradient-to-br from-[#111127] via-indigo-950/80 to-[#24134b]"
-                                                    : "border-black/10 bg-gradient-to-br from-indigo-100 via-purple-100 to-blue-100"
-                                                    }`}>
-                                                    <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full bg-purple-500/20 blur-3xl transition-opacity duration-300 group-hover:opacity-80" />
-                                                    <Icon className={`relative h-14 w-14 ${isDark ? "text-purple-200" : "text-purple-600"}`} aria-hidden="true" />
-                                                    <span className={`absolute bottom-3 left-4 text-xs ${isDark ? "text-gray-400" : "text-gray-600"}`}>
-                                                        Sample visual preview
-                                                    </span>
-                                                </div>
-
-                                                <div className="p-5">
-                                                    <div className="flex items-start justify-between gap-3">
-                                                        <div>
-                                                            <span className={`inline-flex rounded-full border px-2.5 py-1 text-[11px] font-medium ${isDark
-                                                                ? "border-purple-400/30 bg-purple-500/10 text-purple-200"
-                                                                : "border-purple-300 bg-purple-50 text-purple-700"
-                                                                }`}>
-                                                                {project.category}
-                                                            </span>
-                                                            <h4 className={`mt-3 text-lg font-semibold leading-snug ${isDark ? "text-white" : "text-gray-900"}`}>
-                                                                {project.title}
-                                                            </h4>
-                                                        </div>
-                                                        <ExternalLink
-                                                            className={`mt-1 h-4 w-4 shrink-0 ${isDark ? "text-gray-400" : "text-gray-500"}`}
-                                                            role="img"
-                                                            aria-label="External link not provided for this sample"
-                                                        />
-                                                    </div>
-                                                    <p className={`mt-3 text-sm leading-relaxed ${isDark ? "text-gray-400" : "text-gray-600"}`}>
-                                                        {project.description}
-                                                    </p>
-                                                    <div className="mt-4 flex flex-wrap gap-2">
-                                                        {project.badges.map((badge) => (
-                                                            <span
-                                                                key={badge}
-                                                                className={`rounded-full border px-3 py-1 text-xs font-medium ${isDark
-                                                                    ? "border-purple-400/30 bg-purple-500/10 text-purple-200"
-                                                                    : "border-purple-300 bg-purple-50 text-purple-700"
-                                                                    }`}
-                                                            >
-                                                                {badge}
-                                                            </span>
-                                                        ))}
-                                                    </div>
-                                                </div>
-                                            </article>
-                                        );
-                                    })}
+                                <div className="flex flex-col gap-10">
+                                    {automation_projects.map((project, index) => (
+                                        <Automation key={project.title} {...project} index={index} isDark={isDark} />
+                                    ))}
                                 </div>
                             </section>
                         </div>
-                    </TabPanel> */}
+                    </TabPanel>
                 </div>
             </Box>
         </div>

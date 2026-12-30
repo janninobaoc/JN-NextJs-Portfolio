@@ -1,3 +1,13 @@
+import {
+  SiZapier,
+  SiGooglesheets,
+  SiGoogledrive,
+  SiGmail,
+  SiN8N,
+} from "react-icons/si";
+import { FaSlack, FaRobot, FaSearch, FaGlobe, FaFunnelDollar, FaHandshake, FaUserTie } from "react-icons/fa";
+import { TbAutomation } from "react-icons/tb";
+
 export const projects = [
   {
     id: 1,
@@ -163,6 +173,69 @@ export const workExperiences = [
       "Identified defects and supported issue tracking and quality assurance activities during development.",
     ],
     technologies: ["Laravel", "Next.js", "TailwindCss", "MySQL", "Wordpress", "Git", "Github", "PHP", "JavaScript", "HTML", "CSS"],
+  },
+];
+
+export const categories = [
+  {
+    title: "GoHighLevel (GHL)",
+    description: "CRM, funnels, pipelines, and business automation.",
+    badges: ["CRM", "Funnels", "Pipelines"],
+    icon: FaFunnelDollar,
+  },
+  {
+    title: "n8n Automation",
+    description: "Workflow automation and app integrations.",
+    badges: ["Workflows", "Integrations", "Automation"],
+    icon: SiN8N,
+  },
+  {
+    title: "Zapier Automation",
+    description: "App integrations, triggers, and automated workflows.",
+    badges: ["Zapier", "Integration", "Automation"],
+    icon: SiZapier,
+  },
+];
+
+export const automation_projects = [
+  {
+    title: "ABC Dental Clinic – New Lead Automation",
+    description: "Demo CRM lead management automation built with GoHighLevel for a dental clinic. Configured a CRM pipeline to organize incoming leads and automatically create new opportunities in the New Lead stage, demonstrating how workflow automation can streamline lead tracking and sales pipeline management.",
+    category: "Personal Automation Project",
+    badges: [
+      { name: "GoHighLevel", icon: FaFunnelDollar },
+      { name: "CRM", icon: FaHandshake },
+      { name: "Lead Management", icon: FaUserTie },
+      { name: "Workflow Automation", icon: TbAutomation },
+    ],
+    video: "/videos/abc-dental-clinic-ghl.mp4",
+  },
+  {
+    title: "Application Follow-up Assistant",
+    description: "Automated job application follow-up workflow built with Zapier. Monitors application status changes in Google Sheets, waits 5 days after an application is marked as applied, and checks the latest application status to prevent duplicate follow-ups. Creates personalized follow-up email drafts in Gmail for manual review and sending.",
+    category: "Personal Automation Project",
+    badges: [
+      { name: "Zapier", icon: SiZapier },
+      { name: "OpenAI", icon: FaRobot },
+      { name: "Google Sheets", icon: SiGooglesheets },
+      { name: "Gmail", icon: SiGmail },
+    ],
+    image: "/img/projects/application-folllow-up-zap.png",
+  },
+  {
+    title: "AI-Powered Job Search & ATS Resume Assistant",
+    description: "Automated job discovery and resume tailoring workflow built with Zapier. Searches JobStreet Philippines for relevant software development opportunities, verifies job requirements and posting dates, and uses AI to generate ATS-friendly resumes tailored to each position. Saves verified job listings and tailored resumes to Google Sheets for application tracking.",
+    category: "Personal Automation Project",
+    badges: [
+      { name: "Zapier", icon: SiZapier },
+      { name: "Slack", icon: FaSlack },
+      { name: "OpenAI", icon: FaRobot },
+      { name: "Google Sheets", icon: SiGooglesheets },
+      { name: "Google Drive", icon: SiGoogledrive },
+      { name: "Web Search", icon: FaSearch },
+      { name: "Web Scraping", icon: FaGlobe },
+    ],
+    video: "/videos/job-search-zap.mp4",
   },
 ];
 

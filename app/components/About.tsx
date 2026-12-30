@@ -7,7 +7,7 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import ThemedGradient from "./ThemedGradient";
 import { useTheme } from "next-themes";
-import { projects, certificates } from "@/lib/data";
+import { projects, certificates, automation_projects } from "@/lib/data";
 import AboutBgHeading from "./AboutBgHeading"
 import Experience from "./Experience";
 
@@ -59,6 +59,7 @@ const AboutPage = () => {
   const [charIndex, setCharIndex] = useState(0);
   const totalProjects = projects.length;
   const totalCertificates = certificates.length;
+  const totalAutomationProjects = automation_projects.length;
 
   const startDate = new Date(2024, 1, 12);
   const today = new Date();
@@ -81,7 +82,8 @@ const AboutPage = () => {
     { icon: Code, color: "from-[#6366f1] to-[#a855f7]", value: totalProjects, label: "Total Projects", description: "Innovative web solutions crafted", animation: "fade-right" },
     { icon: Award, color: "from-[#a855f7] to-[#6366f1]", value: totalCertificates, label: "Certificates", description: "Professional skills validated", animation: "fade-up" },
     { icon: Globe, color: "from-[#6366f1] to-[#a855f7]", value: YearExperience, label: "Years of Experience", description: "Continuous learning journey", animation: "fade-left" },
-  ], [totalProjects, totalCertificates, YearExperience]);
+    { icon: Bot, color: "from-[#6366f1] to-[#a855f7]", value: totalAutomationProjects, label: "Total Automation Projects", description: "Building AI-powered workflows and automations", animation: "fade-left" },
+  ], [totalProjects, totalCertificates, YearExperience, automation_projects]);
 
   const handleTyping = useCallback(() => {
     if (isTyping) {
@@ -131,7 +133,7 @@ const AboutPage = () => {
           <div className="space-y-6 text-center lg:text-left">
             <div
               data-aos="fade-right"
-              className="flex flex-row items-start justify-center lg:justify-start gap-6 sm:gap-10"
+              className="flex flex-row items-start justify-center lg:justify-start gap-6   sm:gap-10"
             >
               <h2 className="shrink-0 text-left font-black uppercase leading-[1.02] text-[clamp(30px,9vw,60px)] lg:text-[clamp(34px,4.4vw,60px)] tracking-[-1.5px]">
                 <span className="block pr-[0.15em] text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
@@ -203,7 +205,7 @@ const AboutPage = () => {
               <Grip className="relative z-10 h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#a855f7]" />
             </div>
             <div
-              className={`grid grid-cols-1 sm:grid-cols-3  border-y py-6 ${isDark ? "border-white/10" : "border-black/10"
+              className={`grid grid-cols-1 sm:grid-cols-4  border-y py-6 ${isDark ? "border-white/10" : "border-black/10"
                 }`}
             >
               {statsData.map((stat) => (

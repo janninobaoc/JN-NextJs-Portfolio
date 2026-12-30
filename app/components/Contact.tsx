@@ -94,13 +94,12 @@ const ContactPage = () => {
   return (
     <div className="px-[5%] sm:px-[5%] lg:px-[10%]">
       <div className="text-center lg:mt-[5%] mt-10 mb-2 sm:px-0 px-[5%]">
-        <h2
-          data-aos="fade-down"
-          data-aos-duration="1000"
-          className="inline-block text-3xl md:text-5xl font-bold text-center mx-auto text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]"
-        >
-          <span className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
-            Contact Me
+        <h2 className="font-black uppercase leading-[1.1] tracking-[-1.5px] text-[clamp(24px,4.4vw,60px)]">
+          <span className="pr-[0.05em] text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
+            Contact
+          </span>{" "}
+          <span className="pr-[0.05em]">
+            <ThemedGradient>Me.</ThemedGradient>
           </span>
         </h2>
         <p
@@ -172,7 +171,7 @@ const ContactPage = () => {
                   value={formData.email}
                   onChange={handleChange}
                   disabled={isSubmitting}
-                 className={`w-full p-4 pl-12 rounded-xl border transition-all duration-300
+                  className={`w-full p-4 pl-12 rounded-xl border transition-all duration-300
                     focus:outline-none focus:ring-2 focus:ring-[#6366f1]/30
                     hover:border-[#6366f1]/40 disabled:opacity-50
                     ${isDark
@@ -194,7 +193,7 @@ const ContactPage = () => {
                   value={formData.message}
                   onChange={handleChange}
                   disabled={isSubmitting}
-                 className={`w-full p-4 pl-12 rounded-xl border transition-all duration-300
+                  className={`w-full p-4 pl-12 rounded-xl border transition-all duration-300
                     focus:outline-none focus:ring-2 focus:ring-[#6366f1]/30
                     hover:border-[#6366f1]/40 disabled:opacity-50
                     ${isDark
